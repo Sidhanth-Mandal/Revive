@@ -1,0 +1,17 @@
+.env
+.env.*
+.git
+.gitignore
+__pycache__
+*.pyc
+.pytest_cache
+.venv
+venv
+data/*.db
+data/*.db-*
+data/tts_cache
+eval/out
+docs
+tests
+.vscode
+.idea

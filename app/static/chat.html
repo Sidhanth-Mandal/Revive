@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Dellivery · Chat</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/chat.css">
+</head>
+<body class="chat-body">
+<div class="phone">
+  <header class="wa-head">
+    <div class="avatar" id="avatar">D</div>
+    <div>
+      <div class="wa-title" id="title">Dellivery</div>
+      <div class="wa-sub" id="sub">Simulated WhatsApp chat</div>
+    </div>
+    <div class="spacer"></div>
+    <span class="sim-tag">SIMULATOR</span>
+  </header>
+  <main class="wa-thread" id="thread"></main>
+  <div class="wa-closed hidden" id="closed">You opted out. Dellivery will not message you again.</div>
+  <form class="wa-input" id="form">
+    <input id="text" autocomplete="off" placeholder="Type a message" maxlength="2000">
+    <button class="send" type="submit" aria-label="Send">➤</button>
+  </form>
+  <div class="call hidden" id="call">
+    <div class="call-top">
+      <div class="call-avatar">📞</div>
+      <div class="call-name">Dellivery</div>
+      <div class="call-state" id="callState">Incoming voice call (simulated IVR)</div>
+    </div>
+    <div class="call-script" id="callScript"></div>
+    <audio id="audio" preload="none"></audio>
+    <div class="keypad hidden" id="keypad"></div>
+    <div class="call-actions">
+      <button class="decline" id="decline">Decline</button>
+      <button class="answer" id="answer">Answer</button>
+    </div>
+  </div>
+</div>
+<script src="/static/chat.js"></script>
+</body>
+</html>

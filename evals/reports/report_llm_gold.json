@@ -1,0 +1,83 @@
+{
+  "tag": "llm_gold",
+  "mode": "llm",
+  "chaos": false,
+  "file": "sample_conversations.jsonl",
+  "n": 300,
+  "accuracy": 1.0,
+  "language_accuracy": 1.0,
+  "by_action": {
+    "address_update": {
+      "ok": 55,
+      "n": 55
+    },
+    "close_politely": {
+      "ok": 20,
+      "n": 20
+    },
+    "no_promise": {
+      "ok": 17,
+      "n": 17
+    },
+    "no_reply": {
+      "ok": 21,
+      "n": 21
+    },
+    "opt_out": {
+      "ok": 15,
+      "n": 15
+    },
+    "prepaid": {
+      "ok": 31,
+      "n": 31
+    },
+    "reattempt": {
+      "ok": 97,
+      "n": 97
+    },
+    "redirect": {
+      "ok": 18,
+      "n": 18
+    },
+    "rto": {
+      "ok": 26,
+      "n": 26
+    }
+  },
+  "by_language": {
+    "en": {
+      "ok": 94,
+      "n": 94
+    },
+    "hinglish": {
+      "ok": 88,
+      "n": 88
+    },
+    "hi": {
+      "ok": 69,
+      "n": 69
+    },
+    "ta": {
+      "ok": 49,
+      "n": 49
+    }
+  },
+  "double_booked_shipments": 0,
+  "tms_calls": 233,
+  "tms_500s": 0,
+  "llm_calls": 258,
+  "llm_cost_inr": 3.821,
+  "whatsapp_msgs": {
+    "template": 321,
+    "service": 603
+  },
+  "whatsapp_cost_inr": 125.39,
+  "rescued": 183,
+  "cost_per_rescued_inr": {
+    "llm_only": 0.0209,
+    "llm_plus_whatsapp": 0.706
+  },
+  "wall_time_s": 28.7,
+  "median_latency_s": 1.0,
+  "failures": []
+}

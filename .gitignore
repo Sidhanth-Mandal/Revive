@@ -1,0 +1,29 @@
+﻿# secrets
+.env
+.env.*
+!.env.example
+.probe_key
+*.key
+
+# runtime data (DB, logs, screenshots, generated desk password)
+data/*
+!data/.gitkeep
+*.sqlite
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+
+# eval outputs (curated reports live in evals/reports/)
+evals/out/
+
+# editors / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

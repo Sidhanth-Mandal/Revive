@@ -1,0 +1,23 @@
+{
+  "_doc": "Per-brand bot behaviour. 'default' applies to every brand; brand entries override it. tone: friendly | formal. allowed_actions: subset of reattempt, address_update, prepaid, rto. languages: subset of en, hinglish, hi, ta (others fall back to fallback_language). max_reschedule_changes: how many times a customer may change an already booked slot before it goes to the desk.",
+  "default": {
+    "tone": "friendly",
+    "allowed_actions": ["reattempt", "address_update", "prepaid", "rto"],
+    "languages": ["en", "hinglish", "hi", "ta"],
+    "fallback_language": "en",
+    "max_reschedule_changes": 1,
+    "display_name": null
+  },
+  "brands": {
+    "Wakefit": {"tone": "formal"},
+    "Lenskart Lite": {"tone": "formal"},
+    "Bombay Shaving Co": {"tone": "friendly", "display_name": "Bombay Shaving Company"},
+    "boAt": {"tone": "friendly"},
+    "Sugar Cosmetics": {"tone": "friendly"},
+    "Mamaearth": {"tone": "friendly"},
+    "Plum": {"tone": "friendly"},
+    "Bewakoof": {"tone": "friendly"},
+    "Snitch": {"tone": "friendly"},
+    "The Souled Store": {"tone": "friendly"}
+  }
+}

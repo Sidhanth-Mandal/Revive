@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Revive · Dellivery NDR desk</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/ops.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo">Revive <span>NDR desk · Dellivery</span></div>
+  <nav id="tabs">
+    <button data-tab="convs" class="on">Conversations</button>
+    <button data-tab="metrics">Metrics</button>
+    <button data-tab="sim">Simulate</button>
+    <button data-tab="brands">Brand config</button>
+    <button data-tab="evals">Evals</button>
+    <button data-tab="system">System</button>
+  </nav>
+  <div class="spacer"></div>
+  <label class="small muted">Data</label>
+  <select id="source" title="Pilot = live TMS feed. Eval = conversations started by the automated test hooks.">
+    <option value="pilot">Pilot (live feed)</option>
+    <option value="eval">Eval-hook tests</option>
+    <option value="all">All</option>
+  </select>
+  <span class="small muted" id="who"></span>
+  <button id="logout" class="small">Log out</button>
+</header>
+
+<section id="kpis" class="kpis"></section>
+
+<section id="tab-convs" class="tab">
+  <div class="convs">
+    <aside class="list card">
+      <div class="filters">
+        <input id="q" placeholder="Search AWB / name">
+        <select id="f-status"><option value="">Any status</option><option>awaiting_reply</option><option>in_progress</option><option>write_pending</option><option>resolved</option><option>handed_off</option><option>closed</option><option>opted_out</option></select>
+        <select id="f-reason"><option value="">Any reason</option><option>CUSTOMER_NOT_REACHABLE</option><option>ADDRESS_ISSUE</option><option>FUTURE_DELIVERY_REQUESTED</option><option>CUSTOMER_REFUSED</option><option>COD_NOT_READY</option></select>
+        <select id="f-lang"><option value="">Any language</option><option value="en">English</option><option value="hinglish">Hinglish</option><option value="hi">Hindi</option><option value="ta">Tamil</option></select>
+        <select id="f-outcome"><option value="">Any outcome</option><option>reattempt</option><option>address_update</option><option>prepaid</option><option>rto</option><option>opt_out</option><option>closed_politely</option><option>no_reply</option></select>
+        <select id="f-brand"><option value="">Any brand</option></select>
+        <label class="small row"><input type="checkbox" id="f-human"> Needs human</label>
+        <label class="small row"><input type="checkbox" id="f-mode"> Taken over</label>
+      </div>
+      <div class="list-meta small muted" id="list-meta"></div>
+      <div id="list" class="list-items"></div>
+      <div class="row pager"><button id="prev" class="small">‹ Prev</button><span class="small muted" id="page"></span><button id="next" class="small">Next ›</button></div>
+    </aside>
+    <main class="detail card" id="detail">
+      <div class="empty muted">Select a conversation</div>
+    </main>
+  </div>
+</section>
+
+<section id="tab-metrics" class="tab hidden"><div id="metrics" class="pad"></div></section>
+
+<section id="tab-sim" class="tab hidden">
+  <div class="pad grid2">
+    <div class="card pad">
+      <h3>Create a test NDR</h3>
+      <p class="muted small">Creates a fresh NDR in the TMS sandbox (pilot key) and messages the customer right away. Open the customer chat to play the customer.</p>
+      <div class="row wrap">
+        <select id="s-reason"><option>CUSTOMER_NOT_REACHABLE</option><option>ADDRESS_ISSUE</option><option>FUTURE_DELIVERY_REQUESTED</option><option>CUSTOMER_REFUSED</option><option>COD_NOT_READY</option></select>
+        <select id="s-lang"><option value="en">English</option><option value="hinglish">Hinglish</option><option value="hi">Hindi</option><option value="ta">Tamil</option></select>
+        <input id="s-name" value="Priya Sharma" maxlength="60">
+        <button class="primary" id="s-create">Create & message</button>
+      </div>
+      <div id="s-out" class="small" style="margin-top:10px"></div>
+    </div>
+    <div class="card pad">
+      <h3>Simulate customers replying</h3>
+      <p class="muted small">Plays scripted customers from <span class="mono">sample_conversations.jsonl</span> (matching failure reason and language) against waiting pilot conversations. Real TMS write-backs.</p>
+      <div class="row"><input id="s-n" type="number" min="1" max="60" value="12" style="width:80px"><button class="primary" id="s-run">Run</button><span id="s-run-out" class="small muted"></span></div>
+    </div>
+    <div class="card pad">
+      <h3>No-reply path</h3>
+      <p class="muted small">Pretend the timers elapsed for every waiting conversation: one reminder → simulated voice call → hand-off to the desk.</p>
+      <button id="s-ff" class="warn">Fast-forward timers</button> <span id="s-ff-out" class="small muted"></span>
+    </div>
+    <div class="card pad">
+      <h3>Poll the TMS now</h3>
+      <p class="muted small">The poller runs every minute in the background (rate-limited, low priority). This forces one cycle.</p>
+      <button id="s-poll">Poll now</button> <span id="s-poll-out" class="small muted"></span>
+    </div>
+  </div>
+</section>
+
+<section id="tab-brands" class="tab hidden">
+  <div class="pad grid2">
+    <div class="card pad">
+      <h3>Per-brand configuration</h3>
+      <p class="muted small">tone: friendly | formal · allowed_actions: reattempt, address_update, prepaid, rto · languages: en, hinglish, hi, ta. Saved changes apply to the next message.</p>
+      <textarea id="b-raw" rows="26" class="mono"></textarea>
+      <div class="row" style="margin-top:8px"><button class="primary" id="b-save">Validate & save</button><span id="b-out" class="small"></span></div>
+    </div>
+    <div class="card pad"><h3>Effective settings</h3><div id="b-eff"></div></div>
+  </div>
+</section>
+
+<section id="tab-evals" class="tab hidden"><div class="pad" id="evals"></div></section>
+<section id="tab-system" class="tab hidden"><div class="pad" id="system"></div></section>
+
+<script src="/static/ops.js"></script>
+</body>
+</html>
